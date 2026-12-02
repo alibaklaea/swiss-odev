@@ -89,10 +89,11 @@ details summary{cursor:pointer;font-weight:800;color:var(--ik);padding:6px 0}
 <script src="okuyucu.js"></script>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const OD = window.ODEV, API = (window.API_URL || '').trim();
+const ODEVLER = window.ODEVLER, API = (window.API_URL || '').trim();
+let OD = null, ADLAR = {};
+function odevSec(no) { OD = ODEVLER.find(o => o.no === no) || null; ADLAR = OD ? Object.fromEntries(OD.sporcular.map(s => [s.id, SW.gorunen(s)])) : {}; }
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v); } for (const x of c.flat()) if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(x)); return e; };
-const ADLAR = Object.fromEntries(OD.sporcular.map(s => [s.id, SW.gorunen(s)]));
 const simdi = () => new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
 let D = null; // {ad, k, lot, onay:{}, denemeler:[]}
 
@@ -106,7 +107,7 @@ async function sunucudan(k) {
 }
 function gonder(olay) {
   if (!API) return;
-  const govde = JSON.stringify(Object.assign({ islem: 'olay', k: D.k, ad: D.ad, durum: { lot: D.lot || '', onay: D.onay }, zaman: simdi(), onaySayisi: Object.keys(D.onay).length, toplam: OD.adimlar.length }, olay));
+  const govde = JSON.stringify(Object.assign({ islem: 'olay', k: D.k, ad: D.ad, durum: { odev: D.odev || 0, lot: D.lot || '', onay: D.onay }, zaman: simdi(), onaySayisi: Object.keys(D.onay).length, toplam: OD ? OD.adimlar.length : 8 }, olay));
   fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: govde }).catch(() => {});
 }
 
@@ -124,7 +125,7 @@ function girisCiz(hata) {
     const sec = [y, s].filter(Boolean).sort((a, b) => Object.keys(b.onay || {}).length - Object.keys(a.onay || {}).length)[0];
     D = Object.assign({ ad: v, k, lot: '', onay: {}, denemeler: [] }, sec || {}, { ad: v, k });
     D.denemeler = (y && y.denemeler) || [];
-    kaydet(); gonder({ tur: 'giris' }); ciz();
+    kaydet(); gonder({ tur: 'giris' }); basla();
   };
   ad.onkeydown = e => { if (e.key === 'Enter') git(); };
   $('#ana').replaceChildren(el('div', { class: 'kart giris' }, el('h2', {}, 'Ödeve hoş geldiniz'),
@@ -133,12 +134,28 @@ function girisCiz(hata) {
   ad.focus();
 }
 
+// ------------------------------------------------ ödev seçimi
+function basla() {
+  if (!D.odev && Object.keys(D.onay || {}).length) D.odev = 1; // eski kayıt: tek ödev dönemi
+  if (D.odev) { odevSec(D.odev); if (OD) return ciz(); }
+  $('#kim').replaceChildren(el('span', {}, 'Merhaba, ', el('b', {}, D.ad)), el('button', { onclick: () => { try { localStorage.removeItem('swodev:son'); } catch (e) {} girisCiz(); } }, 'Çıkış'));
+  $('#ana').replaceChildren(el('div', { class: 'kart' }, el('h2', {}, 'Ödevinizi seçin'),
+    el('p', { style: 'margin:0 0 14px;color:var(--ik)' }, 'Üç ödev aynı adımlardan oluşur; sporcu sayısı ve özel durumlar farklıdır. Eğitmeniniz bir ödev söylediyse onu seçin.'),
+    el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px' }, ODEVLER.map(o => {
+      const not = { 1: 'Tek sayı: ilk turlarda bay var.', 2: 'Çift sayı: çekilmeden sonra bay çıkar.', 3: 'Tek sayı: bay var, 3. turda 1. başlayan gelmez.' }[o.no] || '';
+      return el('button', { class: 'a odev-sec', style: 'flex-direction:column;align-items:flex-start;padding:18px;text-align:left;gap:6px', onclick: () => { D.odev = o.no; kaydet(); gonder({ tur: 'secim' }); basla(); } },
+        el('span', { style: 'font-size:20px;font-weight:900' }, `Ödev ${o.no}`),
+        el('span', {}, `${o.sporcular.length} sporcu · 5 tur`),
+        el('span', { style: 'font-weight:500;font-size:14px;color:var(--ik)' }, not));
+    }))));
+}
+
 // ------------------------------------------------ ekran
 function katilimciExcel() {
   const satir = [['SIRA', 'ADI', 'SOYADI', 'OKULU'], ...OD.sporcular.map((s, i) => [i + 1, s.ad, s.soyad, s.okul])];
   const ws = XLSX.utils.aoa_to_sheet(satir); ws['!cols'] = [{ wch: 7 }, { wch: 18 }, { wch: 18 }, { wch: 32 }];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Katılımcılar');
-  XLSX.writeFile(wb, 'Odev_Katilimci_Listesi.xlsx');
+  XLSX.writeFile(wb, `Odev${OD.no}_Katilimci_Listesi.xlsx`);
 }
 function sonucTablo(t) {
   return el('div', { class: 'tab' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Masa'), el('th', {}, '1. başlayan'), el('th', {}, 'Sonuç'), el('th', {}, '2. başlayan'))),
@@ -152,7 +169,7 @@ function ciz(sonKutu) {
   const onayli = Object.keys(D.onay).length;
   const ana = $('#ana'); ana.replaceChildren();
   ana.append(el('div', { class: 'kart' },
-    el('div', { class: 'oran' }, el('h2', { style: 'margin:0' }, OD.ad), el('span', {}, el('b', {}, `${onayli}/${OD.adimlar.length}`), ' adım tamam')),
+    el('div', { class: 'oran' }, el('div', {}, el('div', { style: 'font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--altin)' }, OD.baslik.toUpperCase()), el('h2', { style: 'margin:0' }, OD.ad)), el('span', {}, el('b', {}, `${onayli}/${OD.adimlar.length}`), ' adım tamam')),
     el('div', { class: 'ilerleme' }, OD.adimlar.map((a, i) => { const durum = D.onay[a.id] ? 'onay' : (akt && a.id === akt.id ? 'aktif' : ''); const b = SW.adimBilgi(OD, D, a)[0];
       return el('div', { class: 'ad ' + durum, title: b }, el('i', {}, durum === 'onay' ? '✓' : String(i + 1)), el('span', {}, b)); })),
     el('div', { style: 'margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center' }, el('button', { class: 'a', onclick: katilimciExcel }, '⬇ Katılımcı listesi (Excel)'),
@@ -235,7 +252,7 @@ function konfeti() {
 (function bas() {
   let k = null; try { k = localStorage.getItem('swodev:son'); } catch (e) {}
   const y = k && yerel(k);
-  if (y) { D = Object.assign({ denemeler: [], onay: {} }, y); ciz(); } else girisCiz();
+  if (y) { D = Object.assign({ denemeler: [], onay: {} }, y); basla(); } else girisCiz();
 })();
 </script>
 </body></html>

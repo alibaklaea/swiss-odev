@@ -31,10 +31,11 @@ h3{margin:18px 0 8px}
 <script src="anahtar.js"></script>
 <script src="okuyucu.js"></script>
 <script>
-const OD = window.ODEV, API = (window.API_URL || '').trim();
+const ODEVLER = window.ODEVLER, API = (window.API_URL || '').trim();
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v); } for (const x of c.flat()) if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(x)); return e; };
-const AD = Object.fromEntries(OD.sporcular.map(s => [s.id, SW.gorunen(s)]));
+const ODV = no => ODEVLER.find(o => o.no === Number(no)) || ODEVLER[0];
+const ADI = od => Object.fromEntries(od.sporcular.map(s => [s.id, SW.gorunen(s)]));
 let SIF = sessionStorage.getItem('swsif') || '', VERI = null, SEC = null, SEKME = 'takip', zam = null;
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { SEKME = b.dataset.s; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b)); ciz(); });
 
@@ -54,13 +55,13 @@ function takip() {
   const ks = [...VERI.kursiyerler].sort((a, b) => b.onaySayisi - a.onaySayisi || a.ad.localeCompare(b.ad, 'tr'));
   const dn = VERI.denemeler;
   const red = k => new Set(dn.filter(d => d.k === k && !d.onay).map(d => d.adim));
-  const biten = ks.filter(k => k.onaySayisi >= OD.adimlar.length).length;
+  const biten = ks.filter(k => k.onaySayisi >= ODV(k.odev).adimlar.length).length;
   const ana = $('#ana'); ana.replaceChildren(
     el('div', { class: 'oz' }, el('div', {}, el('b', {}, String(ks.length)), 'kursiyer girdi'), el('div', {}, el('b', {}, String(biten)), 'ödevi bitirdi'),
       el('div', {}, el('b', {}, String(dn.length)), 'dosya yüklendi'), el('div', {}, el('a', { href: VERI.tablo, target: '_blank' }, 'Google Tablosunu aç ↗'), el('div', { class: 'ip' }, '20 sn’de bir yenilenir'))),
-    el('div', { class: 'kart tab' }, el('table', {}, el('thead', {}, el('tr', {}, ['Kursiyer', 'Renk no.1', 'İlerleme', 'Adımlar', 'Deneme', 'Son işlem'].map(x => el('th', {}, x)))),
-      el('tbody', {}, ks.map(k => { const rd = red(k.k); return el('tr', { onclick: () => { SEC = k.k; ciz(); } }, el('td', {}, el('b', {}, k.ad)), el('td', {}, k.lot === 'B' ? 'Beyaz' : k.lot === 'S' ? 'Siyah' : '—'),
-        el('td', {}, el('b', {}, `${k.onaySayisi}/${OD.adimlar.length}`)), el('td', {}, el('div', { class: 'n' }, OD.adimlar.map((a, i) => el('i', { class: k.onay[a.id] ? 'o' : (rd.has(a.id) ? 'r' : ''), title: SW.adimBilgi(OD, { lot: k.lot, onay: k.onay }, a)[0] }, k.onay[a.id] ? '✓' : String(i + 1))))),
+    el('div', { class: 'kart tab' }, el('table', {}, el('thead', {}, el('tr', {}, ['Kursiyer', 'Ödev', 'Renk no.1', 'İlerleme', 'Adımlar', 'Deneme', 'Son işlem'].map(x => el('th', {}, x)))),
+      el('tbody', {}, ks.map(k => { const rd = red(k.k); return el('tr', { onclick: () => { SEC = k.k; ciz(); } }, el('td', {}, el('b', {}, k.ad)), el('td', {}, k.odev ? 'Ödev ' + k.odev : '—'), el('td', {}, k.lot === 'B' ? 'Beyaz' : k.lot === 'S' ? 'Siyah' : '—'),
+        el('td', {}, el('b', {}, `${k.onaySayisi}/${ODV(k.odev).adimlar.length}`)), el('td', {}, el('div', { class: 'n' }, ODV(k.odev).adimlar.map((a, i) => el('i', { class: k.onay[a.id] ? 'o' : (rd.has(a.id) ? 'r' : ''), title: SW.adimBilgi(ODV(k.odev), { lot: k.lot, onay: k.onay }, a)[0] }, k.onay[a.id] ? '✓' : String(i + 1))))),
         el('td', {}, String(k.deneme)), el('td', {}, k.son)); })))));
   if (SEC) {
     const k = ks.find(x => x.k === SEC); const ds = dn.filter(d => d.k === SEC).reverse();
@@ -74,8 +75,8 @@ function takip() {
 }
 function anahtar() {
   const ana = $('#ana'); ana.replaceChildren(el('div', { class: 'kart yaz' }, el('button', { class: 'b', onclick: () => print() }, 'Yazdır')));
-  for (const L of ['B', 'S']) {
-    const y = OD.yol[L], k = el('div', { class: 'kart' }, el('h2', {}, `Renk no.1: ${L === 'B' ? 'BEYAZ' : 'SİYAH'}`));
+  for (const OD of ODEVLER) for (const L of ['B', 'S']) {
+    const AD = ADI(OD), y = OD.yol[L], k = el('div', { class: 'kart', style: 'break-before:page' }, el('h2', {}, `${OD.baslik} · Renk no.1: ${L === 'B' ? 'BEYAZ' : 'SİYAH'}`));
     for (const a of OD.adimlar) {
       const b = SW.adimBilgi(OD, { lot: L, onay: {} }, a)[0];
       if (a.tip === 'sira') {
