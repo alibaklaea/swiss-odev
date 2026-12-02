@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss Ödev · Eğitmen</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--kart:#fffdf9;--fg:#10231b;--ik:#5a6b63;--cz:#e4dccb;--yesil:#0f3327;--altin:#c99a3f;--altin-a:#f5ebcf;--ok:#23885a;--ok-a:#e4f5ec;--hata:#b8392a;--hata-a:#fcebe7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Archivo",system-ui,sans-serif}
+header{background:linear-gradient(150deg,#17513e,var(--yesil));color:#fff;padding:18px max(16px,calc(50% - 640px));display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;font-stretch:118%;font-size:24px}.logo span{color:#e8c77a}
+nav{margin-left:auto;display:flex;gap:6px}nav button{font:inherit;font-weight:700;border:1px solid #ffffff44;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+nav button.on{background:#fff;color:var(--yesil)}
+main{max-width:1280px;margin:18px auto;padding:0 16px 60px;display:flex;flex-direction:column;gap:14px}
+.kart{background:var(--kart);border:1px solid var(--cz);border-radius:16px;padding:18px}
+input{font:inherit;padding:11px 13px;border:1.5px solid var(--cz);border-radius:10px;width:260px}
+button.b{font:inherit;font-weight:800;border:0;border-radius:10px;padding:11px 18px;background:var(--yesil);color:#fff;cursor:pointer}
+table{border-collapse:collapse;width:100%}th{background:var(--yesil);color:#fff;text-align:left;padding:8px 10px;font-size:13px;white-space:nowrap}
+td{padding:8px 10px;border-top:1px solid var(--cz);vertical-align:top}tbody tr:hover td{background:#faf6ec;cursor:pointer}
+.n{display:flex;gap:4px}.n i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;background:#eee;color:#888}
+.n i.o{background:var(--ok);color:#fff}.n i.r{background:var(--hata);color:#fff}
+.oz{display:flex;gap:12px;flex-wrap:wrap}.oz div{background:var(--kart);border:1px solid var(--cz);border-radius:14px;padding:12px 18px}.oz b{display:block;font-size:26px;font-weight:900}
+.ok{color:var(--ok);font-weight:800}.red{color:var(--hata);font-weight:800}
+.ip{color:var(--ik);font-size:13px}
+.tab{overflow-x:auto}
+h3{margin:18px 0 8px}
+.gizli{display:none}
+@media print{header,nav,.yaz{display:none}.kart{border:0}}
+</style></head><body>
+<header><div class="logo">SWISS<span>.</span> ÖDEV · Eğitmen</div><nav><button data-s="takip" class="on">Takip</button><button data-s="anahtar">Cevap anahtarı</button></nav></header>
+<main id="ana"></main>
+<script src="config.js"></script>
+<script src="anahtar.js"></script>
+<script src="okuyucu.js"></script>
+<script>
+const OD = window.ODEV, API = (window.API_URL || '').trim();
+const $ = s => document.querySelector(s);
+const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v); } for (const x of c.flat()) if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(x)); return e; };
+const AD = Object.fromEntries(OD.sporcular.map(s => [s.id, SW.gorunen(s)]));
+let SIF = sessionStorage.getItem('swsif') || '', VERI = null, SEC = null, SEKME = 'takip', zam = null;
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { SEKME = b.dataset.s; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b)); ciz(); });
+
+async function cek() {
+  if (!API) { VERI = { hata: 'config.js içinde API_URL boş. Takip için Apps Script adresini girin.' }; return; }
+  try { const r = await fetch(API + '?islem=liste&sifre=' + encodeURIComponent(SIF)); VERI = await r.json(); } catch (e) { VERI = { hata: 'Bağlantı hatası: ' + e.message }; }
+}
+function giris() {
+  const i = el('input', { type: 'password', placeholder: 'Eğitmen şifresi' });
+  const git = async () => { SIF = i.value; sessionStorage.setItem('swsif', SIF); await cek(); if (VERI.hata) { $('#h').textContent = VERI.hata; } else ciz(); };
+  i.onkeydown = e => { if (e.key === 'Enter') git(); };
+  $('#ana').replaceChildren(el('div', { class: 'kart' }, el('h2', {}, 'Eğitmen girişi'), i, ' ', el('button', { class: 'b', onclick: git }, 'Giriş'), el('div', { id: 'h', class: 'red', style: 'margin-top:8px' })));
+  i.focus();
+}
+function takip() {
+  if (!VERI || VERI.hata) return giris();
+  const ks = [...VERI.kursiyerler].sort((a, b) => b.onaySayisi - a.onaySayisi || a.ad.localeCompare(b.ad, 'tr'));
+  const dn = VERI.denemeler;
+  const red = k => new Set(dn.filter(d => d.k === k && !d.onay).map(d => d.adim));
+  const biten = ks.filter(k => k.onaySayisi >= OD.adimlar.length).length;
+  const ana = $('#ana'); ana.replaceChildren(
+    el('div', { class: 'oz' }, el('div', {}, el('b', {}, String(ks.length)), 'kursiyer girdi'), el('div', {}, el('b', {}, String(biten)), 'ödevi bitirdi'),
+      el('div', {}, el('b', {}, String(dn.length)), 'dosya yüklendi'), el('div', {}, el('a', { href: VERI.tablo, target: '_blank' }, 'Google Tablosunu aç ↗'), el('div', { class: 'ip' }, '20 sn’de bir yenilenir'))),
+    el('div', { class: 'kart tab' }, el('table', {}, el('thead', {}, el('tr', {}, ['Kursiyer', 'Renk no.1', 'İlerleme', 'Adımlar', 'Deneme', 'Son işlem'].map(x => el('th', {}, x)))),
+      el('tbody', {}, ks.map(k => { const rd = red(k.k); return el('tr', { onclick: () => { SEC = k.k; ciz(); } }, el('td', {}, el('b', {}, k.ad)), el('td', {}, k.lot === 'B' ? 'Beyaz' : k.lot === 'S' ? 'Siyah' : '—'),
+        el('td', {}, el('b', {}, `${k.onaySayisi}/${OD.adimlar.length}`)), el('td', {}, el('div', { class: 'n' }, OD.adimlar.map((a, i) => el('i', { class: k.onay[a.id] ? 'o' : (rd.has(a.id) ? 'r' : ''), title: SW.adimBilgi(OD, { lot: k.lot, onay: k.onay }, a)[0] }, k.onay[a.id] ? '✓' : String(i + 1))))),
+        el('td', {}, String(k.deneme)), el('td', {}, k.son)); })))));
+  if (SEC) {
+    const k = ks.find(x => x.k === SEC); const ds = dn.filter(d => d.k === SEC).reverse();
+    const sonRed = ds.find(d => !d.onay);
+    ana.append(el('div', { class: 'kart' }, el('h2', {}, k ? k.ad : ''),
+      sonRed ? el('button', { class: 'b', onclick: () => navigator.clipboard.writeText(`Merhaba ${k.ad.split(' ')[0]}, ${sonRed.adimAd} adımında: ${sonRed.ipucu}`) }, 'Son hata için WhatsApp mesajını kopyala') : null,
+      el('div', { class: 'tab', style: 'margin-top:10px' }, el('table', {}, el('thead', {}, el('tr', {}, ['Zaman', 'Adım', 'Sonuç', 'Kursiyerin gördüğü', 'Ayrıntı (eğitmen)', 'Dosya'].map(x => el('th', {}, x)))),
+        el('tbody', {}, ds.map(d => el('tr', {}, el('td', {}, d.zaman), el('td', {}, d.adimAd), el('td', { class: d.onay ? 'ok' : 'red' }, d.onay ? 'ONAY' : 'RED'),
+          el('td', { class: 'ip' }, d.ipucu), el('td', {}, d.ayrinti.split(' | ').map(x => el('div', {}, x))), el('td', {}, d.link && d.link.startsWith('http') ? el('a', { href: d.link, target: '_blank' }, d.dosyaAd) : d.dosyaAd))))))));
+  }
+}
+function anahtar() {
+  const ana = $('#ana'); ana.replaceChildren(el('div', { class: 'kart yaz' }, el('button', { class: 'b', onclick: () => print() }, 'Yazdır')));
+  for (const L of ['B', 'S']) {
+    const y = OD.yol[L], k = el('div', { class: 'kart' }, el('h2', {}, `Renk no.1: ${L === 'B' ? 'BEYAZ' : 'SİYAH'}`));
+    for (const a of OD.adimlar) {
+      const b = SW.adimBilgi(OD, { lot: L, onay: {} }, a)[0];
+      if (a.tip === 'sira') {
+        k.append(el('h3', {}, b), el('table', {}, el('thead', {}, el('tr', {}, ['Sıra', 'Sporcu', 'Puan', ...y.son.anah].map(x => el('th', {}, x)))),
+          el('tbody', {}, y.son.sira.map(r => el('tr', {}, el('td', {}, String(r.sira)), el('td', {}, AD[r.id]), el('td', {}, SW.fmt(r.puan)), r.eb.map(v => el('td', {}, SW.fmt(v))))))));
+        continue;
+      }
+      const t = y[a.id];
+      k.append(el('h3', {}, b), el('table', {}, el('thead', {}, el('tr', {}, ['Masa', '1. başlayan', a.tip === 'duzelt' ? 'Sonuç' : '', '2. başlayan'].map(x => el('th', {}, x)))),
+        el('tbody', {}, t.masalar.map(m => el('tr', {}, el('td', {}, String(m.masa)), el('td', {}, AD[m.b]), el('td', {}, m.sonuc ? SW.SONUC_YAZI[m.sonuc] : '–'), el('td', {}, AD[m.s]))),
+          (t.bay || []).map(x => el('tr', {}, el('td', {}, '—'), el('td', {}, AD[x]), el('td', {}, 'BAY'), el('td', {}, ''))))));
+    }
+    ana.append(k);
+  }
+}
+function ciz() { if (SEKME === 'anahtar') anahtar(); else takip(); }
+(async () => { if (SIF) await cek(); ciz(); zam = setInterval(async () => { if (SEKME === 'takip' && VERI && !VERI.hata) { await cek(); ciz(); } }, 20000); })();
+</script>
+</body></html>

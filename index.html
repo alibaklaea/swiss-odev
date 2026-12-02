@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss Ödevi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--kart:#fffdf9;--fg:#10231b;--ik:#5a6b63;--cz:#e4dccb;--yesil:#0f3327;--yesil2:#17513e;--altin:#c99a3f;--altin2:#e8c77a;--altin-a:#f5ebcf;
+  --ok:#23885a;--ok-a:#e4f5ec;--hata:#b8392a;--hata-a:#fcebe7;--golge:0 18px 40px -24px #0f332780}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Archivo","Segoe UI",system-ui,sans-serif}
+header{position:relative;overflow:hidden;color:#fff;padding:26px max(16px,calc(50% - 470px)) 74px;
+  background:radial-gradient(600px 300px at 90% -10%,#2f7a5c88,transparent 70%),linear-gradient(150deg,var(--yesil2),var(--yesil) 60%,#0a2219)}
+header::before{content:"";position:absolute;inset:0;opacity:.07;background-image:linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%),linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%);
+  background-size:48px 48px;background-position:0 0,24px 24px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%)}
+header>*{position:relative}
+.ust{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-stretch:118%;font-weight:900;letter-spacing:-.02em;font-size:30px;line-height:1}
+.logo span{color:var(--altin2)}
+.etk{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:4px 12px}
+.kim{margin-left:auto;font-size:14px;color:#d5e4db;display:flex;gap:10px;align-items:center}
+.kim b{color:#fff}
+.kim button{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.slogan{margin:14px 0 0;font-size:15px;color:#cfe0d6;max-width:60ch}
+main{max-width:940px;margin:-52px auto 0;padding:0 16px 70px;display:flex;flex-direction:column;gap:16px;position:relative}
+.kart{background:var(--kart);border:1px solid var(--cz);border-radius:18px;padding:22px;box-shadow:var(--golge)}
+h2{margin:0 0 10px;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.giris{max-width:480px;margin:10px auto 0;width:100%}
+.giris p{color:var(--ik)}
+input{font:inherit;width:100%;padding:13px 15px;border:1.5px solid var(--cz);border-radius:12px;background:#fff;color:inherit}
+input:focus{outline:4px solid var(--altin-a);border-color:var(--altin)}
+button.b{font:inherit;font-weight:800;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--yesil);color:#fff;transition:transform .12s}
+button.b:hover{transform:translateY(-1px)}
+button.a{display:inline-flex;gap:8px;align-items:center;font:inherit;font-weight:800;border-radius:12px;padding:10px 16px;background:var(--altin-a);color:var(--fg);border:1px solid var(--altin);cursor:pointer}
+.hata-y{color:var(--hata);font-size:14px;margin-top:8px}
+.ilerleme{display:flex;align-items:flex-start;margin:6px 0 4px;overflow-x:auto;padding:4px 0}
+.ad{flex:1 1 0;min-width:84px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative;font-size:12px;color:var(--ik);font-weight:600;line-height:1.25}
+.ad::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:var(--cz);z-index:0}
+.ad:first-child::before{display:none}
+.ad.onay::before,.ad.aktif::before{background:var(--ok)}
+.ad i{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;background:#fff;border:3px solid var(--cz);color:var(--ik)}
+.ad.onay i{background:var(--ok);border-color:var(--ok);color:#fff}
+.ad.aktif i{background:var(--altin);border-color:var(--altin);color:#1c1405;box-shadow:0 0 0 6px var(--altin-a);animation:nabiz 1.8s infinite}
+.ad.aktif{color:var(--fg);font-weight:800}
+@keyframes nabiz{50%{box-shadow:0 0 0 10px #f5ebcf00}}
+.oran{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.oran b{font-size:28px;font-weight:900;font-stretch:110%;color:var(--ok)}
+.yonerge{margin:0;padding:0;list-style:none;counter-reset:y;display:flex;flex-direction:column;gap:10px}
+.yonerge li{counter-increment:y;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.yonerge li::before{content:counter(y);width:28px;height:28px;border-radius:9px;background:var(--altin-a);color:#7a5a17;font-weight:900;display:grid;place-items:center;font-size:14px}
+.aktif-kart{border:2px solid var(--altin);position:relative;margin-top:8px}
+.aktif-kart .rozet{position:absolute;top:-13px;left:20px;background:var(--altin);color:#1c1405;font-weight:900;font-size:12px;letter-spacing:.12em;padding:4px 12px;border-radius:999px}
+.yukle{display:block;margin-top:18px;border:2px dashed var(--altin);border-radius:16px;padding:26px;text-align:center;cursor:pointer;background:linear-gradient(180deg,#fffaf0,#fff6e4);transition:all .15s}
+.yukle:hover,.yukle.uzerinde{background:var(--altin-a)}
+.yukle .ik{font-size:34px;line-height:1}
+.yukle b{display:block;font-size:18px;margin-top:6px}
+.yukle small{color:var(--ik)}
+.yukle input{display:none}
+.sonuc{margin-top:16px;border-radius:14px;padding:16px 18px;animation:gel .35s ease-out}
+@keyframes gel{from{opacity:0;transform:translateY(8px)}}
+.sonuc.ok{background:var(--ok-a);border:1px solid #9fd0b4}
+.sonuc.kotu{background:var(--hata-a);border:1px solid #efb4a9}
+.sonuc b.bas{display:block;font-size:18px;margin-bottom:4px}
+.sonuc.ok b.bas{color:var(--ok)}.sonuc.kotu b.bas{color:var(--hata)}
+.sonuc ul{margin:6px 0 0;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.tab{overflow-x:auto;border:1px solid var(--cz);border-radius:12px}
+th{background:var(--yesil);color:#fff;text-align:left;padding:9px 12px;font-size:13px;white-space:nowrap;letter-spacing:.02em}
+td{padding:9px 12px;border-top:1px solid var(--cz);white-space:nowrap}
+tbody tr:nth-child(even) td{background:#faf6ec}
+td.m{text-align:center;font-weight:900;width:60px;color:var(--ik)}
+td.s{text-align:center;font-weight:900;font-size:17px;color:var(--yesil);background:var(--altin-a)!important}
+.notlar{margin:12px 0 0;padding:12px 16px;border-left:5px solid var(--altin);background:#fffaf0;border-radius:0 12px 12px 0;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.acik-tur{margin-top:16px}
+.acik-tur h3{margin:0 0 8px;font-size:17px;display:flex;gap:10px;align-items:center}
+.etiket{font-size:11px;font-weight:900;letter-spacing:.1em;background:var(--ok);color:#fff;border-radius:999px;padding:3px 10px}
+details summary{cursor:pointer;font-weight:800;color:var(--ik);padding:6px 0}
+.bitti{text-align:center;padding:40px 20px;background:radial-gradient(400px 200px at 50% 0%,#f5ebcf,transparent),var(--kart)}
+.bitti .kupa{font-size:64px}
+.bekle{opacity:.6;pointer-events:none}
+.uyari{font-size:13px;color:var(--ik);margin-top:10px}
+#konfeti{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style></head><body>
+<header><div class="ust"><div class="logo">SWISS<span>.</span> ÖDEV</div><span class="etk">Online Swiss Eşlendirme Eğitimi</span><div class="kim" id="kim"></div></div><p class="slogan">Turnuvanızı Swiss Manager’da yürütün, listeyi yükleyin. Doğruysa onay alırsınız ve sıradaki turun sonuçları açılır.</p></header>
+<canvas id="konfeti"></canvas>
+<main id="ana"><div class="kart">Yükleniyor…</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="config.js"></script>
+<script src="anahtar.js"></script>
+<script src="okuyucu.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const OD = window.ODEV, API = (window.API_URL || '').trim();
+const $ = s => document.querySelector(s);
+const el = (t, a = {}, ...c) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v); } for (const x of c.flat()) if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(x)); return e; };
+const ADLAR = Object.fromEntries(OD.sporcular.map(s => [s.id, SW.gorunen(s)]));
+const simdi = () => new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+let D = null; // {ad, k, lot, onay:{}, denemeler:[]}
+
+// ------------------------------------------------ kayıt (tarayıcı + eğitmen tablosu)
+const anahtar = ad => SW.katla(ad);
+function kaydet() { try { localStorage.setItem('swodev:' + D.k, JSON.stringify(D)); localStorage.setItem('swodev:son', D.k); } catch (e) {} }
+function yerel(k) { try { return JSON.parse(localStorage.getItem('swodev:' + k)); } catch (e) { return null; } }
+async function sunucudan(k) {
+  if (!API) return null;
+  try { const r = await fetch(API + '?islem=durum&k=' + encodeURIComponent(k)); const j = await r.json(); return j && j.durum ? j.durum : null; } catch (e) { return null; }
+}
+function gonder(olay) {
+  if (!API) return;
+  const govde = JSON.stringify(Object.assign({ islem: 'olay', k: D.k, ad: D.ad, durum: { lot: D.lot || '', onay: D.onay }, zaman: simdi(), onaySayisi: Object.keys(D.onay).length, toplam: OD.adimlar.length }, olay));
+  fetch(API, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: govde }).catch(() => {});
+}
+
+// ------------------------------------------------ giriş
+function girisCiz(hata) {
+  $('#kim').replaceChildren();
+  const ad = el('input', { placeholder: 'Örn. Ayşe Yılmaz', autocomplete: 'name' });
+  const h = el('div', { class: 'hata-y' }, hata || '');
+  const git = async () => {
+    const v = ad.value.trim().replace(/\s+/g, ' ');
+    if (v.split(' ').length < 2 || !/^[\p{L} .'-]+$/u.test(v)) { h.textContent = 'Adınızı ve soyadınızı yazın (yalnız harf).'; return; }
+    const k = anahtar(v);
+    h.textContent = 'Kaydınız aranıyor…';
+    const y = yerel(k), s = await sunucudan(k);
+    const sec = [y, s].filter(Boolean).sort((a, b) => Object.keys(b.onay || {}).length - Object.keys(a.onay || {}).length)[0];
+    D = Object.assign({ ad: v, k, lot: '', onay: {}, denemeler: [] }, sec || {}, { ad: v, k });
+    D.denemeler = (y && y.denemeler) || [];
+    kaydet(); gonder({ tur: 'giris' }); ciz();
+  };
+  ad.onkeydown = e => { if (e.key === 'Enter') git(); };
+  $('#ana').replaceChildren(el('div', { class: 'kart giris' }, el('h2', {}, 'Ödeve hoş geldiniz'),
+    el('p', {}, 'Adınızı ve soyadınızı yazın. Bir dahaki girişte aynı adı yazarsanız kaldığınız yerden devam edersiniz.'),
+    ad, el('div', { style: 'margin-top:12px' }, el('button', { class: 'b', onclick: git }, 'Giriş')), h));
+  ad.focus();
+}
+
+// ------------------------------------------------ ekran
+function katilimciExcel() {
+  const satir = [['SIRA', 'ADI', 'SOYADI', 'OKULU'], ...OD.sporcular.map((s, i) => [i + 1, s.ad, s.soyad, s.okul])];
+  const ws = XLSX.utils.aoa_to_sheet(satir); ws['!cols'] = [{ wch: 7 }, { wch: 18 }, { wch: 18 }, { wch: 32 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Katılımcılar');
+  XLSX.writeFile(wb, 'Odev_Katilimci_Listesi.xlsx');
+}
+function sonucTablo(t) {
+  return el('div', { class: 'tab' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Masa'), el('th', {}, '1. başlayan'), el('th', {}, 'Sonuç'), el('th', {}, '2. başlayan'))),
+    el('tbody', {}, t.masalar.map(m => el('tr', {}, el('td', { class: 'm' }, String(m.masa)), el('td', {}, ADLAR[m.b]), el('td', { class: 's' }, SW.SONUC_YAZI[m.sonuc] || ''), el('td', {}, ADLAR[m.s]))),
+      (t.bay || []).map(b => el('tr', {}, el('td', { class: 'm' }, '–'), el('td', {}, ADLAR[b]), el('td', { class: 's' }, 'BAY'), el('td', {}, '—'))))));
+}
+const aktifAdim = () => OD.adimlar.find(a => !D.onay[a.id]) || null;
+function ciz(sonKutu) {
+  $('#kim').replaceChildren(el('span', {}, 'Merhaba, ', el('b', {}, D.ad)), el('button', { onclick: () => { try { localStorage.removeItem('swodev:son'); } catch (e) {} girisCiz(); } }, 'Çıkış'));
+  const akt = aktifAdim();
+  const onayli = Object.keys(D.onay).length;
+  const ana = $('#ana'); ana.replaceChildren();
+  ana.append(el('div', { class: 'kart' },
+    el('div', { class: 'oran' }, el('h2', { style: 'margin:0' }, OD.ad), el('span', {}, el('b', {}, `${onayli}/${OD.adimlar.length}`), ' adım tamam')),
+    el('div', { class: 'ilerleme' }, OD.adimlar.map((a, i) => { const durum = D.onay[a.id] ? 'onay' : (akt && a.id === akt.id ? 'aktif' : ''); const b = SW.adimBilgi(OD, D, a)[0];
+      return el('div', { class: 'ad ' + durum, title: b }, el('i', {}, durum === 'onay' ? '✓' : String(i + 1)), el('span', {}, b)); })),
+    el('div', { style: 'margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center' }, el('button', { class: 'a', onclick: katilimciExcel }, '⬇ Katılımcı listesi (Excel)'),
+      el('span', { style: 'color:var(--ik);font-size:14px' }, 'Listeyi NAT Oluşturucu ile NAT dosyasına çevirip Swiss Manager’a yükleyin.'))));
+  if (sonKutu && sonKutu.onay) ana.append(sonucKutu(sonKutu));
+  if (!akt) {
+    ana.append(el('div', { class: 'kart bitti' }, el('div', { class: 'kupa' }, '🏆'), el('h2', {}, 'Tebrikler, ödevi tamamladınız!'),
+      el('p', {}, 'Bütün eşlendirmeleriniz ve final sıralamanız doğru. Eğitmenleriniz sonucu görüyor.')));
+  } else {
+    const [baslik, yon] = SW.adimBilgi(OD, D, akt);
+    const dosya = el('input', { type: 'file', accept: '.pdf,.xls,.xlsx' });
+    const kutu = el('label', { class: 'yukle' }, el('div', { class: 'ik' }, '📄'), el('b', {}, 'Dosyayı buraya bırakın ya da tıklayıp seçin'), el('small', {}, 'Swiss Manager’dan PDF ya da Excel (.xls)'), dosya);
+    const sonucYer = el('div');
+    dosya.onchange = () => yukle(dosya.files[0], kutu, sonucYer);
+    ['dragover', 'dragenter'].forEach(x => kutu.addEventListener(x, e => { e.preventDefault(); kutu.classList.add('uzerinde'); }));
+    ['dragleave', 'drop'].forEach(x => kutu.addEventListener(x, () => kutu.classList.remove('uzerinde')));
+    kutu.addEventListener('drop', e => { e.preventDefault(); yukle(e.dataTransfer.files[0], kutu, sonucYer); });
+    const idx = OD.adimlar.findIndex(x => x.id === akt.id);
+    ana.append(el('div', { class: 'kart aktif-kart', id: 'aktif' }, el('span', { class: 'rozet' }, `ADIM ${idx + 1} / ${OD.adimlar.length}`), el('h2', {}, baslik),
+      el('ol', { class: 'yonerge' }, yon.map(y => el('li', {}, el('span', { html: y })))), kutu, sonucYer,
+      API ? null : el('div', { class: 'uyari' }, 'Not: ilerlemeniz bu tarayıcıda saklanır.')));
+    if (sonKutu && !sonKutu.onay) sonucYer.append(sonucKutu(sonKutu));
+  }
+  const acik = SW.acikSonuclar(OD, D);
+  if (acik.length) {
+    const kart = el('div', { class: 'kart' }, el('h2', {}, 'Açılan sonuçlar'), el('p', { style: 'margin:0;color:var(--ik);font-size:14px' }, 'Bu sonuçları Swiss Manager’da ilgili tura masa masa girin.'));
+    [...acik].reverse().forEach((t, i) => {
+      const notlar = SW.sonucNotu(OD, D, t);
+      const ic = el('div', {}, sonucTablo(t), notlar.length ? el('div', { class: 'notlar' }, notlar.map(n => el('div', { html: n }))) : null);
+      if (i === 0) kart.append(el('div', { class: 'acik-tur' }, el('h3', {}, `${t.tur}. tur sonuçları`, el('span', { class: 'etiket' }, 'açık')), ic));
+      else kart.append(el('details', { class: 'acik-tur' }, el('summary', {}, `${t.tur}. tur sonuçları`), ic));
+    });
+    ana.append(kart);
+  }
+  const k = sonKutu && document.querySelector('.sonuc'); if (k) k.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ------------------------------------------------ yükleme ve kontrol
+const b64 = buf => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+async function yukle(f, kutu, sonucYer) {
+  if (!f) return;
+  const akt = aktifAdim(); if (!akt) return;
+  kutu.classList.add('bekle'); kutu.querySelector('b').textContent = 'Kontrol ediliyor…';
+  let sonuc;
+  const buf = await f.arrayBuffer();
+  try {
+    const sat = await SW.satirlar(buf, f.name, { XLSX, pdfjs: pdfjsLib });
+    const r = SW.oku(sat, OD.sporcular);
+    sonuc = SW.kontrol(OD, D, akt, r);
+  } catch (e) {
+    sonuc = { onay: false, ipucu: [String(e.message || e).includes('Ekran') ? e.message : 'Dosya okunamadı. Swiss Manager’dan PDF ya da Excel olarak kaydedip yükleyin.'], ayrinti: ['Okuma hatası: ' + (e.message || e)] };
+  }
+  if (sonuc.lot) D.lot = sonuc.lot;
+  if (sonuc.onay) D.onay[akt.id] = simdi();
+  D.denemeler.push({ adim: akt.id, zaman: simdi(), dosya: f.name, onay: sonuc.onay });
+  kaydet();
+  gonder({ tur: 'deneme', adim: akt.id, adimAd: SW.adimBilgi(OD, D, akt)[0], onay: sonuc.onay, ipucu: sonuc.ipucu, ayrinti: sonuc.ayrinti,
+    dosyaAd: f.name, dosya: buf.byteLength < 2e6 ? b64(buf) : '' });
+  const mesaj = sonuc.onay ? ('Onaylandı! ' + (akt.tip === 'sira' ? 'Ödevi tamamladınız. Tebrikler!' : akt.tip === 'duzelt' ? 'Düzeltme doğru. Şimdi bir sonraki adıma geçin.' : (!akt.ilk ? `${akt.tur}. tur sonuçları açıldı.` : 'Bir sonraki adıma geçin.')))
+    : 'Onaylanmadı. Aşağıdaki notlara göre düzeltip yeniden yükleyin.';
+  if (sonuc.onay) konfeti();
+  ciz({ onay: sonuc.onay, mesaj, ipucu: sonuc.ipucu });
+}
+function sonucKutu(r) {
+  return el('div', { class: 'sonuc ' + (r.onay ? 'ok' : 'kotu') }, el('b', { class: 'bas' }, (r.onay ? '✓ ' : '✗ ') + r.mesaj),
+    r.ipucu && r.ipucu.length ? el('ul', {}, r.ipucu.map(x => el('li', { html: x }))) : null);
+}
+function konfeti() {
+  const c = $('#konfeti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+  const renk = ['#c99a3f', '#23885a', '#e8c77a', '#0f3327', '#ffffff', '#b8392a'];
+  const p = Array.from({ length: 160 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
+    r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: renk[Math.random() * renk.length | 0] }));
+  let t = 0;
+  (function ad() {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const q of p) { q.vy += .35; q.x += q.vx; q.y += q.vy; q.vx *= .99; q.a += q.va; x.save(); x.translate(q.x, q.y); x.rotate(q.a); x.fillStyle = q.c; x.fillRect(-q.r / 2, -q.r / 4, q.r, q.r / 2); x.restore(); }
+    if (++t < 160) requestAnimationFrame(ad); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+(function bas() {
+  let k = null; try { k = localStorage.getItem('swodev:son'); } catch (e) {}
+  const y = k && yerel(k);
+  if (y) { D = Object.assign({ denemeler: [], onay: {} }, y); ciz(); } else girisCiz();
+})();
+</script>
+</body></html>
