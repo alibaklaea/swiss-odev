@@ -1,2 +1,1 @@
-// Eğitmen takip tablosunun (Google Apps Script web uygulaması) adresi. Boşsa ilerleme yalnız kursiyerin tarayıcısında tutulur.
-window.API_URL = '';
+window.API_URL = 'https://script.google.com/macros/s/AKfycbzhluPCllQ0ZvMqjzp7WxXDSMM8OLVtIiNr7oxXCay2yfanMyULMQ1ti9ozK4PYsmcn/exec';
