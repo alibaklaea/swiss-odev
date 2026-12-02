@@ -135,15 +135,20 @@ function girisCiz(hata) {
 }
 
 // ------------------------------------------------ ödev seçimi
+function odevDegis() {
+  D.arsiv = D.arsiv || {};
+  if (D.odev) D.arsiv[D.odev] = { lot: D.lot, onay: D.onay, denemeler: D.denemeler };
+  D.odev = 0; D.lot = ''; D.onay = {}; D.denemeler = []; kaydet(); basla();
+}
 function basla() {
-  if (!D.odev && Object.keys(D.onay || {}).length) D.odev = 1; // eski kayıt: tek ödev dönemi
+  if (!D.odev && Object.keys(D.onay || {}).length) { D.arsiv = Object.assign({ 1: { lot: D.lot, onay: D.onay, denemeler: D.denemeler } }, D.arsiv || {}); D.lot = ''; D.onay = {}; D.denemeler = []; kaydet(); } // eski kayıt → Ödev 1 arşivi
   if (D.odev) { odevSec(D.odev); if (OD) return ciz(); }
   $('#kim').replaceChildren(el('span', {}, 'Merhaba, ', el('b', {}, D.ad)), el('button', { onclick: () => { try { localStorage.removeItem('swodev:son'); } catch (e) {} girisCiz(); } }, 'Çıkış'));
   $('#ana').replaceChildren(el('div', { class: 'kart' }, el('h2', {}, 'Ödevinizi seçin'),
     el('p', { style: 'margin:0 0 14px;color:var(--ik)' }, 'Üç ödev aynı adımlardan oluşur; sporcu sayısı ve özel durumlar farklıdır. Eğitmeniniz bir ödev söylediyse onu seçin.'),
     el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px' }, ODEVLER.map(o => {
       const not = { 1: 'Tek sayı: ilk turlarda bay var.', 2: 'Çift sayı: çekilmeden sonra bay çıkar.', 3: 'Tek sayı: bay var, 3. turda 1. başlayan gelmez.' }[o.no] || '';
-      return el('button', { class: 'a odev-sec', style: 'flex-direction:column;align-items:flex-start;padding:18px;text-align:left;gap:6px', onclick: () => { D.odev = o.no; kaydet(); gonder({ tur: 'secim' }); basla(); } },
+      return el('button', { class: 'a odev-sec', style: 'flex-direction:column;align-items:flex-start;padding:18px;text-align:left;gap:6px', onclick: () => { const a = (D.arsiv || {})[o.no]; if (a) { D.lot = a.lot || ''; D.onay = a.onay || {}; D.denemeler = a.denemeler || []; } D.odev = o.no; kaydet(); gonder({ tur: 'secim' }); basla(); } },
         el('span', { style: 'font-size:20px;font-weight:900' }, `Ödev ${o.no}`),
         el('span', {}, `${o.sporcular.length} sporcu · 5 tur`),
         el('span', { style: 'font-weight:500;font-size:14px;color:var(--ik)' }, not));
@@ -164,7 +169,7 @@ function sonucTablo(t) {
 }
 const aktifAdim = () => OD.adimlar.find(a => !D.onay[a.id]) || null;
 function ciz(sonKutu) {
-  $('#kim').replaceChildren(el('span', {}, 'Merhaba, ', el('b', {}, D.ad)), el('button', { onclick: () => { try { localStorage.removeItem('swodev:son'); } catch (e) {} girisCiz(); } }, 'Çıkış'));
+  $('#kim').replaceChildren(el('span', {}, 'Merhaba, ', el('b', {}, D.ad)), el('button', { class: 'odev-degis', onclick: odevDegis }, 'Ödev değiştir'), el('button', { onclick: () => { try { localStorage.removeItem('swodev:son'); } catch (e) {} girisCiz(); } }, 'Çıkış'));
   const akt = aktifAdim();
   const onayli = Object.keys(D.onay).length;
   const ana = $('#ana'); ana.replaceChildren();
