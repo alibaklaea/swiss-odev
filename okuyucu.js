@@ -166,17 +166,24 @@
     }
     // final sıralaması
     if (r.tip !== 'sira') return { onay: false, ipucu: ['Bu dosyada sıralama bulunamadı. <b>Listeler → Final sıralaması</b> listesini yükleyin.'], ayrinti: ['Sıralama okunamadı (tip: ' + r.tip + ')'] };
-    const S = od.yol[durum.lot].son, dog = new Map(S.sira.map(x => [x.id, x]));
-    const kis = [], ayr = [], gorulen = new Set();
-    for (const y of r.sira) {
-      const d = dog.get(y.id); if (!d) continue;
-      gorulen.add(y.id);
-      const bek = [d.puan, ...d.eb], sy = y.sayilar;
-      let uyar = false;
-      for (let i = 0; i + bek.length <= sy.length && !uyar; i++) uyar = bek.every((v, j) => Math.abs(sy[i + j] - v) < 1e-6);
-      if (y.once.length && y.once[0] !== d.sira) { kis.push(`${y.once[0]}. sıradaki sporcunun yeri farklı.`); ayr.push(`${ad[y.id]}: sıra doğrusu ${d.sira}, gelen ${y.once[0]}`); }
-      if (!uyar) ayr.push(`${ad[y.id]}: doğrusu ${bek.map(fmt).join(' · ')}, gelen ${sy.map(fmt).join(' · ') || '(boş)'}`);
+    const S = od.yol[durum.lot].son;
+    function karsilastir(liste) {
+      const dog = new Map(liste.map(x => [x.id, x]));
+      const kis = [], ayr = [], gorulen = new Set();
+      for (const y of r.sira) {
+        const d = dog.get(y.id); if (!d) continue;
+        gorulen.add(y.id);
+        const bek = [d.puan, ...d.eb], sy = y.sayilar;
+        let uyar = false;
+        for (let i = 0; i + bek.length <= sy.length && !uyar; i++) uyar = bek.every((v, j) => Math.abs(sy[i + j] - v) < 1e-6);
+        if (y.once.length && y.once[0] !== d.sira) { kis.push(`${y.once[0]}. sıradaki sporcunun yeri farklı.`); ayr.push(`${ad[y.id]}: sıra doğrusu ${d.sira}, gelen ${y.once[0]}`); }
+        if (!uyar) ayr.push(`${ad[y.id]}: doğrusu ${bek.map(fmt).join(' · ')}, gelen ${sy.map(fmt).join(' · ') || '(boş)'}`);
+      }
+      return { kis, ayr, dog, gorulen };
     }
+    let K = karsilastir(S.sira);
+    if (K.ayr.length && S.alt) { const K2 = karsilastir(S.alt); if (K2.ayr.length <= K.ayr.length) K = K2; }
+    const { kis, ayr, dog, gorulen } = K;
     if (ayr.some(x => x.includes('doğrusu') && x.includes('gelen') && !x.includes('sıra doğrusu')))
       kis.push('Bazı puan / eşitlik bozma değerleri farklı. Eşitlik bozma sırasını kontrol edin: BH/C1 (Buchholz −1), SB, BHs, aralarındaki maç, galibiyet.');
     const eksik = [...dog.keys()].filter(x => !gorulen.has(x));
