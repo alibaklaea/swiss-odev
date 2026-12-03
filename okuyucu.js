@@ -182,7 +182,7 @@
       return { kis, ayr, dog, gorulen };
     }
     let K = karsilastir(S.sira);
-    if (K.ayr.length && S.alt) { const K2 = karsilastir(S.alt); if (K2.ayr.length <= K.ayr.length) K = K2; }
+    for (const A of [S.alt, S.alt2]) if (K.ayr.length && A) { const K2 = karsilastir(A); if (K2.ayr.length <= K.ayr.length) K = K2; }
     const { kis, ayr, dog, gorulen } = K;
     if (ayr.some(x => x.includes('doğrusu') && x.includes('gelen') && !x.includes('sıra doğrusu')))
       kis.push('Bazı puan / eşitlik bozma değerleri farklı. Eşitlik bozma sırasını kontrol edin: BH/C1 (Buchholz −1), SB, BHs, aralarındaki maç, galibiyet.');
@@ -207,14 +207,14 @@
       `Swiss Manager: <b>Dosya → Yeni turnuva → İsviçre sistemi</b>. Turnuva adı: <b>${od.ad}</b>, tur sayısı <b>${od.tur_sayisi}</b>.`,
       '<b>Eşitlik bozma</b> (TAZOF sırası): Buchholz −1 (en kötü atılır) → Sonneborn-Berger → Buchholz toplamı → aralarındaki maç → galibiyet sayısı.',
       'NAT dosyasını yükleyin (<b>Rating listeleri → Kuvvet derecesi yükle</b>, Unicode işaretli), sporcuları çekin, <b>Giriş → Başlangıç listesini sırala</b> (alfabetik).',
-      '<b>Eşlendirme → 1. tur</b>: sistem <b>FIDE (JaVaFo)</b>. <b>Renk no.1</b> için kurayı siz çekin: <b>Beyaz ya da Siyah</b>, ikisi de olur; sistem hangisini seçtiğinizi kendisi anlar.',
+      '<b>Eşlendirme → 1. tur</b>: sistem <b>FIDE (Gacrux) local</b> (varsayılan; JaVaFo bazı bilgisayarlarda hata verir). <b>Renk no.1</b> için kurayı siz çekin: <b>Beyaz ya da Siyah</b>, ikisi de olur; sistem hangisini seçtiğinizi kendisi anlar.',
       '<b>Listeler → Eşlendirme</b>. ' + PDF]];
     if (a.tip === 'esl' && a.ilk) return [`${n}. tur eşlendirmesi`, [`${n - 1}. tur sonuçlarını girdiniz. Şimdi <b>${n}. turu eşlendirin</b>.`, '<b>Listeler → Eşlendirme</b>. ' + PDF]];
     if (a.tip === 'duzelt') return [`İTİRAZ: ${n}. tur sonucunu düzeltin`, [
       `<b>${n}. tur masa ${it.masa}</b> için itiraz geldi. Hakem kâğıdına bakıldı: doğru sonuç <b>${SONUC_YAZI[it.dogru]}</b>.`,
       `${n + 1}. tur eşlendirmesini <b>silin</b>: üstteki tur kutusundan <b>${n}. tura</b> dönün, <b>Diğer → Seçenekler → Turları sil</b> (${n + 1}. tur silinir).`,
       `${n}. tur masa ${it.masa} sonucunu <b>${SONUC_YAZI[it.dogru]}</b> yapın.`,
-      `<b>Listeler → Eşlendirme</b> (${n}. tur, sonuçlu, düzeltilmiş). ` + PDF]];
+      `<b>Listeler → Sonuçlar</b> (F9; ${n}. tur, sonuçlu, düzeltilmiş). ` + PDF]];
     if (a.tip === 'esl') {
       const ek = [];
       if (it && n === it.tur + 1) ek.push(`Düzelttiğiniz ${it.tur}. tura göre <b>${n}. turu yeniden eşlendirin</b>.`);
